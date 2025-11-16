@@ -1,0 +1,45 @@
+# Configuration file for log enrichment
+# API keys are read from .env file (see .env for configuration)
+
+api_keys:
+  # API keys are loaded from .env file
+  # If not found in .env, these fallback values are used
+  abuseipdb: "YOUR_ABUSEIPDB_KEY"
+  virustotal: "YOUR_VIRUSTOTAL_KEY"
+  shodan: "YOUR_SHODAN_KEY"
+  openai: "YOUR_OPENAI_KEY"
+  deepseek: "YOUR_DEEPSEEK_KEY"
+
+# Processing settings
+processing:
+  # Number of parallel workers
+  max_workers: 10
+  
+  # Batch size for processing
+  batch_size: 100
+  
+  # Cache results to avoid duplicate API calls
+  enable_cache: true
+  
+  # Rate limiting (requests per minute)
+  rate_limits:
+    abuseipdb: 60
+    virustotal: 4
+    shodan: 1
+
+# IP reputation thresholds
+thresholds:
+  # AbuseIPDB confidence score (0-100)
+  abuse_score: 50
+  
+  # VirusTotal malicious detections
+  vt_malicious: 5
+  
+  # Anomaly score from logs
+  anomaly_score: 70
+
+# Output settings
+output:
+  enriched_csv: "logs/enriched_firewall.csv"
+  cache_file: "logs/ip_cache.json"
+  progress_log: "logs/enrichment_progress.log"
